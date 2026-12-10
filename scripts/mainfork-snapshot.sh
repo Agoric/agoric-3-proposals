@@ -234,8 +234,8 @@ execute_command_inside_vm "
          --silent
     }
     preserve_logs_file() {
-        mkdir --parents $LOGS_FOLDER
-        cp $LOGS_FILE $LOGS_FOLDER
+        sudo mkdir --parents $LOGS_FOLDER
+        sudo cp $LOGS_FILE $LOGS_FOLDER
     }
     remove_all_running_containers() {
         docker container ls --all --format '{{.ID}}' | \
@@ -248,8 +248,8 @@ execute_command_inside_vm "
          state/mainfork/$SECOND_NODE_DATA_FOLDER_NAME/data/agoric/flight-recorder.bin
     }
     remove_previous_logs() {
-        mkdir --parents $LOGS_FOLDER
-        rm --force $LOGS_FOLDER/*
+        sudo mkdir --parents $LOGS_FOLDER
+        sudo rm --force $LOGS_FOLDER/*
     }
     remove_repository() {
         cd \$HOME
